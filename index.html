@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InKoVenture - Your Idea, Our Future</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #001f5c;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            background: #FFD700;
+            color: #001f5c;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            background: #FFC700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .lightbulb {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .deadline {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #FFD700;
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #001f5c;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,31,92,0.1);
+        }
+
+        .value-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #001f5c;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .category-header {
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .category-header.simple {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        }
+
+        .category-header.growth {
+            background: linear-gradient(135deg, #001f5c, #003d99);
+        }
+
+        .category-header h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .category-header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .category-body {
+            padding: 30px;
+        }
+
+        .category-body h4 {
+            margin-bottom: 15px;
+            color: #001f5c;
+        }
+
+        .category-body ul {
+            list-style: none;
+        }
+
+        .category-body li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .category-body li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .timeline-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .timeline-number {
+            width: 60px;
+            height: 60px;
+            background: #001f5c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .timeline-step h4 {
+            margin-bottom: 10px;
+            color: #001f5c;
+        }
+
+        .timeline-step .date {
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .timeline-step p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+        }
+
+        .benefits .section-title {
+            color: white;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .benefit-item .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Application Section */
+        .application {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .app-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .app-box h3 {
+            color: #001f5c;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .app-box ul {
+            list-style: none;
+        }
+
+        .app-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .app-box li:last-child {
+            border-bottom: none;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .faq-item {
+            background: #f8f9fa;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #001f5c;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px 30px;
+            max-height: 200px;
+        }
+
+        .faq-toggle {
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5em;
+            color: #001f5c;
+            margin-bottom: 30px;
+        }
+
+        .final-cta .cta-button {
+            font-size: 1.2em;
+            padding: 20px 50px;
+        }
+
+        /* Footer */
+        footer {
+            background: #001f5c;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .tagline {
+                font-size: 1.2em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .category-cards,
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">BIOMÉRIEUX</div>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgZodTinz6Y3MnGJGjw93x2rja8bGj5mfVQIju49g0teCgEg/viewform?usp=header" class="cta-button" target="_blank">지금 신청하기</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="lightbulb">💡</div>
+            <h1>YOUR IDEA, OUR FUTURE</h1>
+            <p class="tagline">당신의 아이디어가 내일을 만듭니다</p>
+            <p class="subtitle">비오메리으 임직원이 함께 만드는 아이디어 페스티벌</p>
+            <div class="deadline">
+                📅 접수기간: 2025년 10월 2일 ~ 10월 27일
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgZodTinz6Y3MnGJGjw93x2rja8bGj5mfVQIju49g0teCgEg/viewform?usp=header" class="cta-button" style="font-size: 1.2em; padding: 20px 50px;" target="_blank">아이디어 제출하기</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">InKoVenture가 뭔가요?</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto; color: #666;">
+                구성원이 빠른 성과를 경험하고 협업을 통해 문제 해결을 학습하며,<br>
+                함께 성장하는 조직문화를 확산하기 위한 아이디어 페스티벌입니다.
+            </p>
+            <div class="values">
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Quick Win 성취</h3>
+                    <p>작은 아이디어라도 빠르게 실행해 성과를 내고 성취감을 느낄 수 있는 경험을 제공합니다</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>협업과 문제해결 학습</h3>
+                    <p>아이디어를 구체화하고 실행하는 과정에서 협업 방식과 성과창출 과정을 체험합니다</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>성장하는 문화형성</h3>
+                    <p>즐겁게 도전하며 새로운 생각을 확산시키고 함께 성장하는 문화를 형성합니다</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">어떤 아이디어를 낼 수 있나요?</h2>
+            <div class="category-cards">
+                <div class="category-card">
+                    <div class="category-header simple">
+                        <h3>응모분야 [1]<br>GO SIMPLE</h3>
+                        <p class="subtitle">업무 효율을 높이는 아이디어</p>
+                    </div>
+                    <div class="category-body">
+                        <h4>예시 주제</h4>
+                        <ul>
+                            <li>프로세스 자동화(RPA) 방안</li>
+                            <li>AI를 활용한 의사결정 지원 툴 제작</li>
+                            <li>보고 절차 개선 제안</li>
+                            <li>업무 지원을 위한 템플릿 개발</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-header growth">
+                        <h3>응모분야 [2]<br>GO FOR GROWTH</h3>
+                        <p class="subtitle">성장을 만드는 고객경험 개선 아이디어</p>
+                    </div>
+                    <div class="category-body">
+                        <h4>예시 주제</h4>
+                        <ul>
+                            <li>고객경험 개선 솔루션</li>
+                            <li>신규 제품·서비스 아이디어</li>
+                            <li>고객 안내를 위한 매뉴얼 개발</li>
+                            <li>고객 대응 절차 개선 프로토콜</li>
+                            <li>고객 인사이트 분석 툴 제안</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <div class="container">
+            <h2 class="section-title">어떻게 진행되나요?</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-steps">
+                    <div class="timeline-step">
+                        <div class="timeline-number">1</div>
+                        <h4>아이디어 접수</h4>
+                        <p class="date">10/2 ~ 10/27</p>
+                        <p>구글 폼으로<br>아이디어 제출</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-number">2</div>
+                        <h4>선정 및 워크숍</h4>
+                        <p class="date">10/28 ~ 11/7</p>
+                        <p>아이디어 선별 및<br>구체화 워크숍</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-number">3</div>
+                        <h4>구현/실행</h4>
+                        <p class="date">11/10 ~ 1/31</p>
+                        <p>내용에 따라<br>실제 실행</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-number">4</div>
+                        <h4>최종 시상</h4>
+                        <p class="date">2026년 2월</p>
+                        <p>우수 아이디어<br>선정 및 시상</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">참여하면 뭐가 좋나요?</h2>
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <div class="icon">⚡</div>
+                    <h4>빠른 성과 경험</h4>
+                    <p>작은 아이디어도 실제로 구현되는 과정을 체험할 수 있습니다</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon">🎓</div>
+                    <h4>협업 학습 기회</h4>
+                    <p>디자인씽킹 워크숍을 통한 아이디어 고도화 경험</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon">🏆</div>
+                    <h4>우수팀 시상</h4>
+                    <p>실질적인 보상과 인정을 받을 수 있습니다</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon">🚀</div>
+                    <h4>실제 적용 가능성</h4>
+                    <p>InVENTURE와 연계하여 비즈니스화를 지원받을 수 있습니다</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section class="application" id="apply">
+        <div class="container">
+            <h2 class="section-title">누가, 어떻게 참여하나요?</h2>
+            <div class="app-grid">
+                <div class="app-box">
+                    <h3>👥 참여 자격</h3>
+                    <ul>
+                        <li><strong>팀 구성:</strong> 5인 이하 팀 단위 참여</li>
+                        <li><strong>대상:</strong> 비오메리으 전 임직원</li>
+                        <li><strong>1인 팀도 가능:</strong> 협업 권장</li>
+                    </ul>
+                </div>
+                <div class="app-box">
+                    <h3>📝 신청 방법</h3>
+                    <ul>
+                        <li>1단계: 구글 신청폼 작성</li>
+                        <li>2단계: 간략한 아이디어 정보 제출</li>
+                        <li>3단계: 1차 선정 후 워크숍 참여</li>
+                    </ul>
+                </div>
+                <div class="app-box">
+                    <h3>📋 제출 서류</h3>
+                    <ul>
+                        <li>참가팀명, 대표자 및 팀원 정보</li>
+                        <li>문제 정의 및 해결 아이디어</li>
+                        <li>기대효과 및 필요자원</li>
+                        <li>향후 실행 계획</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">자주 묻는 질문</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>아이디어가 완벽하지 않아도 참여 가능한가요?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>네! 초기 단계의 아이디어도 괜찮습니다. 워크숍에서 함께 구체화합니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>혼자서도 참여할 수 있나요?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>업을 통한 시너지 창출을 위해 팀 구성을 권장합니다. 5인 이내</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>기술적인 지식이 없어도 참여할 수 있나요?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>물론입니다! 중요한 것은 문제를 발견하고 개선 아이디어를 제시하는 것입니다. 워크숍에서 전문가의 도움을 받을 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>작은 아이디어가 큰 변화를 만듭니다</h2>
+            <p style="font-size: 1.2em; margin-bottom: 30px; color: #001f5c;">지금 바로 여러분의 아이디어를 공유해주세요!</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgZodTinz6Y3MnGJGjw93x2rja8bGj5mfVQIju49g0teCgEg/viewform?usp=header" class="cta-button" target="_blank">아이디어 제출하기</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>문의:</strong> HR Team</p>
+            <p style="margin-top: 20px; opacity: 0.7;">© 2025 InKoVenture. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.value-card, .category-card, .timeline-step, .benefit-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
